@@ -14,3 +14,5 @@
   built-in filter and report the result size of the new filters for on-demand aliases.
 - Added: seven example aliases, the template `exp_image_filters/image.tpl`, kernel-free tests and a conversion test
   for both converters.
+- Added: the alias preview `exp_image_filters/preview/<node id>` (policy `exp_image_filters/preview`) and its
+  request-shield rule.

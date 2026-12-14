@@ -96,6 +96,13 @@ Defaults (pad color, border color, sharpen strength, default focus, whether the 
 renders `<img src="..." width="400" height="300" alt="..." class="expif-image expif-expif_card" loading="lazy">`.
 Or use the alias as any other: `{attribute_view_gui attribute=$node.data_map.image image_class='expif_card'}`.
 
+## Alias preview
+
+`/exp_image_filters/preview/<node id>` (in the administration interface) shows the original of an image next to
+every alias of the site, with each alias's filters and the exact size a template gets; the files are made on demand
+as the page loads. It needs the policy `exp_image_filters/preview` (administrators have it). For request-shield
+users, `rules/exp-image-filters.rules` gives the view a budget.
+
 ## Test
 
 ```bash

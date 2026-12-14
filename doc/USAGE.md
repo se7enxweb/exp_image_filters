@@ -104,6 +104,12 @@ A responsive set from two fills of the same ratio (define `expif_card_2x` with `
 {undef $small $large}
 ```
 
+## Alias preview
+
+Open `/exp_image_filters/preview/<node id>` in the administration interface: the original (before) and every alias
+of the site (after) with its filters and size, the extension's aliases first. `(attribute)/<identifier>` picks
+another image attribute of the node. Grant `exp_image_filters/preview` to designers who need it.
+
 ## Command line
 
 ```bash
