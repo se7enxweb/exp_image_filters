@@ -4,3 +4,23 @@
     max-width: 100%;
     height: auto;
 }
+
+/* The alias preview (exp_image_filters/preview): admin4 cards in a grid; the outline shows the exact box of each
+   alias, so a pad or a frame is visible against the card. The tokens fall back for designs without them. */
+.expif-preview-grid .a4-card + .a4-card {
+    margin-top: 0;
+}
+.expif-preview-card p {
+    margin: 0 0 var(--a4-space-2, 0.5rem);
+}
+.expif-preview-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    outline: 1px dashed var(--a4-line, currentColor);
+    outline-offset: 2px;
+}
+.expif-preview-filters {
+    font-size: var(--a4-text-s, 0.875em);
+    overflow-wrap: anywhere;
+}

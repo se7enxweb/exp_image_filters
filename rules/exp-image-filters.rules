@@ -1,0 +1,13 @@
+# exp_image_filters: the alias preview for request-shield (https://github.com/se7enxweb/exp_request_shield).
+#
+# Copy this file next to your main rule file (settings/request-shield/) and include it there, after
+# "include exponential.rules":
+#
+#     include     exp-image-filters.rules
+#
+# exp_image_filters/preview is GET only and needs a signed-in user with the policy exp_image_filters/preview. One
+# view can make every alias of an image (on demand, when the browser asks for them), so it gets a budget.
+
+[EXP-IMAGE-FILTERS-PREVIEW] limit imagefilterpreviews 60/hour at **/exp_image_filters/preview/**   # sixty previews an hour per client, then 429
+expect GET /exp_image_filters/preview/2  times 60                      answered
+expect GET /exp_image_filters/preview/2  times 61                      429
