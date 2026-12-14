@@ -1,0 +1,6 @@
+/* exp_image_filters: an alias image keeps its exact aspect ratio and never overflows its column. */
+.expif-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
