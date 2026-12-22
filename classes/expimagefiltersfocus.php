@@ -63,20 +63,22 @@ class expImageFiltersFocus
         $path = self::normalizePath( $path );
         if ( $path === '' )
             return null;
+        // Throwable, not Exception: a PHP Error (a TypeError from a stored value, a missing kernel method) must fall
+        // back to the alias or default focus too, not break the image conversion
         try
         {
             $xml = self::attributeXML( $path );
+            if ( $xml === null )
+                return null;
+            $data = expImageFocalPoint::readFromXMLString( $xml );
+            return self::inCutImage( $data['focal'], $data['crop'] );
         }
-        catch ( Exception $e )
+        catch ( Throwable $e )
         {
             if ( class_exists( 'eZDebug' ) )
                 eZDebug::writeWarning( 'Could not look up the focal point of ' . $path . ': ' . $e->getMessage(), __METHOD__ );
             return null;
         }
-        if ( $xml === null )
-            return null;
-        $data = expImageFocalPoint::readFromXMLString( $xml );
-        return self::inCutImage( $data['focal'], $data['crop'] );
     }
 
     /**
