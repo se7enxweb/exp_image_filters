@@ -112,5 +112,13 @@ $focus = expImageFiltersFocus::forFill( 'x.jpg', array( 1, 1 ), null );
 check( 'default focus last', $focus['source'] === 'default' && $focus['x'] === 0.5 );
 check( 'path normalized', expImageFiltersFocus::normalizePath( './var/a.jpg' ) === 'var/a.jpg' );
 
+// a PHP Error while looking up the editor's focal point falls back to the alias or default focus
+class eZImageFile { public static function fetchListByFilePath( $path ) { throw new TypeError( 'stand-in error' ); } }
+class expImageFocalPoint {}
+class eZContentObjectAttribute {}
+check( 'image focus after a PHP error', expImageFiltersFocus::imageFocus( 'var/a.jpg' ) === null );
+$focus = expImageFiltersFocus::forFill( 'var/a.jpg', array( 1, 1, '0.5', '0.35' ) );
+check( 'alias focus after a PHP error', $focus['source'] === 'alias' && $focus['y'] === 0.35 );
+
 echo ( $fail ? "FAIL" : "PASS" ) . ": $n checks, $fail failed\n";
 exit( $fail ? 1 : 0 );
