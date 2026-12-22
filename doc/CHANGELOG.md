@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Updated: a PHP error while looking up the editor's focal point falls back to the alias or default focus instead of
+  breaking the conversion.
+
 ## 1.0.0
 
 - Added: `geometry/fill=W;H[;fx;fy]`: scale to cover and cut to exactly W x H around the image's focal point, the

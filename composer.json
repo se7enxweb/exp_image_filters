@@ -2,7 +2,7 @@
     "name": "se7enxweb/exp_image_filters",
     "description": "Exponential image alias filters for exact sizes: fill to an exact size around the focal point, scale-min, pad/letterbox with a background color, inside and outside borders, sharpen after downscaling and metadata stripping, for both the GD and the ImageMagick converter.",
     "type": "exponential-extension",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": [
         "Exponential",
         "extension",
